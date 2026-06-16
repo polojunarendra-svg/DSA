@@ -1,0 +1,47 @@
+    1. The Architecture Overview (The "Big Picture")
+You are building a Full-Stack Web Application . This means your project is split into three distinct layers that talk to each other:
+
+The Database (MySQL): The permanent memory. It stores your Users, Tasks, and Logs.
+
+The Backend (Java + Spring Boot): The "Brain." It checks the logic (eg, "Is this user allowed to delete this task?") and handles the math (eg, "How many days until the deadline?").
+
+The Frontend (Web UI): The "Face." This is where the user clicks buttons, sees the Kanban board, and gets notifications.
+
+2. The Data Flow (How it works in action)
+Imagine a user creates a task. Here is the "Life Cycle" of that action in your system:
+
+UI: User types "Fix Login Bug" and hits "Save."
+
+API: The Frontend sends a POSTrequest to your Java Backend.
+
+Security: Java checks if the user is logged in (JWT Token check).
+
+Logic: Java validates the date (Is it in the future?).
+
+Database: Java tells MySQL:INSERT INTO tasks ...
+
+Audit: Java automatically creates a record activity_logssaying "User X created Task Y."
+
+Response: The UI refreshes and shows the new task in the "To-Do" column.
+
+3. The "Industry-Level" Features
+To make this stand out, your version of a "Tracker" will include:
+
+Role-Based Access (RBAC): Admins can see everyone's tasks; Regular users only see theirs.
+
+Automated Status Updates: If a due_datepasses and the task isn't "Completed," the system background process automatically flips the status to "Overdue."
+
+The Audit Trail: Every single change is logged. This is how real companies track accountability.
+
+Priority Ranking: A logic that calculates the "Urgency Score" so the most important tasks stay at the top.
+
+4. The Tech Stack You'll Master
+By the end of this, your resume will look like a professional Java SDE:
+
+Language: Java 17+
+
+Framework: Spring Boot (Data JPA, Security, MVC)
+
+Database: MySQL 8.0
+
+Tools: Maven, Postman (for API testing), Git (for version control)                                                                                                                                                                                                                                                                     

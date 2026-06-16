@@ -1,0 +1,6 @@
+{
+    "java.project.referencedLibraries": [
+        "lib/**/*.jar",
+        "BroCode/filesCRUD/mysql-connector-j-9.60.jar"
+    ]
+}

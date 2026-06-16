@@ -1,0 +1,29 @@
+@echo off
+:: --- Fix paths here ---
+set PROJECT_PATH=C:\Users\poloj\Desktop\Ml_projects\hous_price_prediction
+set ENV_NAME=house_ml
+
+:: --- Start backend ---
+echo Starting backend...
+cd "%PROJECT_PATH%\backend"
+
+:: Check if environment exists, if not create it
+conda info --envs | findstr "%ENV_NAME%"
+if %errorlevel% neq 0 (
+    echo Creating environment...
+    conda create -n %ENV_NAME% python=3.10 -y
+    conda activate %ENV_NAME%
+    pip install flask pandas numpy
+)
+
+:: Activate environment and run backend
+call conda activate %ENV_NAME%
+start cmd /k "python app.py"
+
+:: --- Open frontend ---
+echo Opening frontend...
+cd "%PROJECT_PATH%\frontend"
+start "" "index.html"
+
+echo All done. Backend running and frontend opened.
+pause
